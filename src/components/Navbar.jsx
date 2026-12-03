@@ -6,6 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navLinks = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/tokens', label: 'Token Desk' },
+  { to: '/authorized-agent', label: 'Agent' },
+  { to: '/discounts', label: 'Rate Card' },
   { to: '/case-studies', label: 'Case Studies' },
   { to: '/contact', label: 'Contact' },
 ];

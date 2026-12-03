@@ -1,0 +1,61 @@
+{
+  "name": "TokenPackage",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "description": "Package name shown to buyers, e.g. Starter, Growth"
+    },
+    "token_amount": {
+      "type": "number",
+      "description": "Number of tokens included"
+    },
+    "price": {
+      "type": "number",
+      "description": "Package price"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "provider",
+    "model",
+    "label",
+    "token_amount",
+    "price"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
