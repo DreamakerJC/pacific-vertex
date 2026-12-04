@@ -78,6 +78,7 @@ export default function ProjectDetail() {
               </span>
             )}
           </div>
+          {project.images?.length > 0 && <div className="mb-8 grid gap-4 sm:grid-cols-2">{project.images.map((src, index) => <img key={index} src={src} alt="" loading="lazy" referrerPolicy="no-referrer" className="aspect-video w-full rounded-xl object-cover" />)}</div>}
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">{tCopy(project.name)}</h1>
           {project.short_description && (
             <p className="text-xl text-white/50 font-light leading-relaxed">{tCopy(project.short_description)}</p>
