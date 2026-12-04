@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { Activity, ArrowUpRight, Calculator } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
@@ -23,9 +25,16 @@ export default function AIInsights() {
   const { lang } = useI18n();
   const [spend, setSpend] = useState('1000');
   const [discount, setDiscount] = useState('10');
+  const [rateId, setRateId] = useState('');
+  const { data: rates = [] } = useQuery({
+    queryKey: ['insights-approved-retail-rates'],
+    queryFn: () => base44.entities.LLMService.filter({ is_active: true, retail_verified: true }, { sort: 'sort_order', limit: 200 }).then(result => Array.isArray(result) ? result : result.items),
+  });
+  const publishedRates = rates.filter(rate => Number.isFinite(rate.discount_percent));
+  const rate = publishedRates.find(entry => entry.id === rateId);
   const [currency, setCurrency] = useState('AUD');
   const [title, heading, chart, description, unit, source, calc, baseline, percent, result, disclaimer, quote] = copy[lang] ?? copy.en;
-  const saved = Math.max(0, Math.min(Number(spend) || 0, 1e9)) * Math.min(100, Math.max(0, Number(discount) || 0)) / 100;
+  const saved = Math.max(0, Math.min(Number(spend) || 0, 1e9)) * Math.min(100, Math.max(0, Number(rate?.discount_percent ?? discount) || 0)) / 100;
   const number = new Intl.NumberFormat(lang);
   const money = new Intl.NumberFormat(lang, { style: 'currency', currency });
   return (
@@ -62,9 +71,13 @@ export default function AIInsights() {
           <select aria-label="Currency" value={currency} onChange={event => setCurrency(event.target.value)} className="mt-2 rounded-lg border border-white/20 bg-navy px-3 py-2">
             {['AUD','USD','HKD','JPY','CNY'].map(code => <option key={code}>{code}</option>)}
           </select>
-          <label className="mt-4 block text-sm text-white/75">{percent}
+          {publishedRates.length > 0 && <select aria-label={percent} value={rateId} onChange={event => setRateId(event.target.value)} className="mt-4 block w-full rounded-lg border border-white/20 bg-navy px-3 py-2">
+            <option value="">{percent}</option>
+            {publishedRates.map(entry => <option key={entry.id} value={entry.id}>{entry.provider} · {entry.model} · {number.format(entry.discount_percent)}%</option>)}
+          </select>}
+          {!rate && <label className="mt-4 block text-sm text-white/75">{percent}
             <input type="number" min="0" max="100" step="any" value={discount} onChange={event => setDiscount(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-navy px-3 py-2 text-white" />
-          </label>
+          </label>}
           <div className="my-5 rounded-xl border border-gold-brand/25 bg-gold-brand/10 p-4" aria-live="polite">
             <p className="text-sm text-white/75">{result}</p>
             <strong className="text-3xl text-gold-brand">{money.format(saved)}</strong>
