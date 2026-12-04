@@ -17,6 +17,10 @@ import ProjectDetail from '@/pages/ProjectDetail';
 import CaseStudies from '@/pages/CaseStudies';
 import Contact from '@/pages/Contact';
 import AdminPanel from '@/pages/AdminPanel';
+import Tokens from '@/pages/Tokens';
+import Discounts from '@/pages/Discounts';
+import AuthorizedAgent from '@/pages/AuthorizedAgent';
+import AdminTokens from '@/pages/AdminTokens';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -43,7 +47,11 @@ const AuthenticatedApp = () => {
         <Route path="/projects/:id" element={<ProjectDetail />} />
         <Route path="/case-studies" element={<CaseStudies />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/tokens" element={<Tokens />} />
+        <Route path="/discounts" element={<Discounts />} />
+        <Route path="/authorized-agent" element={<AuthorizedAgent />} />
         <Route path="/admin" element={<AdminPanel />} />
+        <Route path="/admin/tokens" element={<AdminTokens />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
