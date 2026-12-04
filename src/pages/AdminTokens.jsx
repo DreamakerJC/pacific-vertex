@@ -107,17 +107,16 @@ export default function AdminTokens() {
               <a href="https://app.base44.com/apps/69e0c47ea48551e2cadeeba5/editor" target="_blank" rel="noreferrer">Base44 dashboard and supplier data</a>
             </div>
           </div>
-          <button
+          {tab !== 'orders' && tab !== 'suppliers' && <button
             onClick={() =>
               tab === 'services'
                 ? setServiceDialog({ open: true, record: null })
                 : setPackageDialog({ open: true, record: null })
             }
-            hidden={tab === 'orders' || tab === 'suppliers'}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-brand text-navy text-sm font-semibold hover:bg-gold-light transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Plus size={15} /> {tab === 'services' ? 'Add rate line' : 'Add package'}
-          </button>
+          </button>}
         </div>
 
         <div className="flex flex-wrap gap-2 mb-6">
