@@ -9,12 +9,19 @@ import LLMStep from '@/components/tokens/LLMStep';
 import PackageStep from '@/components/tokens/PackageStep';
 import CheckoutStep from '@/components/tokens/CheckoutStep';
 
-const STEPS = ['Select your LLM', 'Choose a package', 'Process payment'];
+const STEPS = ['Select your LLM', 'Choose a package', 'Request a quote'];
+
+const inquiryModels = [
+  { id: 'gpt-inquiry', provider: 'OpenAI', model: 'GPT', help_note: 'Tell us which GPT model you need, along with expected input and output volume.' },
+  { id: 'claude-inquiry', provider: 'Anthropic', model: 'Claude', help_note: 'Include your preferred Claude model and expected context or document size.' },
+  { id: 'gemini-inquiry', provider: 'Google', model: 'Gemini', help_note: 'Tell us whether your workload uses text, images or video and which region you need.' },
+  { id: 'deepseek-inquiry', provider: 'DeepSeek', model: 'DeepSeek', help_note: 'Tell us whether your workload needs general chat or reasoning and which region you need.' },
+];
 
 const howItWorks = [
-  { icon: Cpu, title: 'Select your LLM', text: 'Pick the provider and model family you need, and see the exact rate and resource origin before you commit.' },
-  { icon: Wallet, title: 'Choose a package', text: 'Token allocations from 1M upward, priced in USD. Need a custom volume? We will build one for you.' },
-  { icon: ShieldCheck, title: 'Process payment', text: 'Confirm your order and receive a secure payment link. Allocation is provisioned once settlement clears.' },
+  { icon: Cpu, title: 'Select your LLM', text: 'Compare model families and open the help note for each option.' },
+  { icon: Wallet, title: 'Choose a package', text: 'Choose a published package or request a custom allocation.' },
+  { icon: ShieldCheck, title: 'Request a quote', text: 'Send your selection for a quote. Our team can confirm availability, pricing and activation terms.' },
 ];
 
 export default function Tokens() {
@@ -22,16 +29,16 @@ export default function Tokens() {
   const [service, setService] = useState(null);
   const [pkg, setPkg] = useState(null);
 
-  const { data: services = [], isLoading } = useQuery({
+  const { data: services = [], isLoading, isError } = useQuery({
     queryKey: ['llm-services'],
     queryFn: () =>
-      base44.entities.LLMService.filter({ is_active: true }, { sort: 'sort_order', limit: 200 }).then((r) => r.items),
+      base44.entities.LLMService.filter({ is_active: true, retail_verified: true }, { sort: 'sort_order', limit: 200 }).then((r) => Array.isArray(r) ? r : r.items),
   });
 
   const { data: packages = [] } = useQuery({
     queryKey: ['token-packages'],
     queryFn: () =>
-      base44.entities.TokenPackage.filter({ is_active: true }, { sort: 'sort_order', limit: 500 }).then((r) => r.items),
+      base44.entities.TokenPackage.filter({ is_active: true, retail_verified: true }, { sort: 'sort_order', limit: 500 }).then((r) => Array.isArray(r) ? r : r.items),
   });
 
   const modelPackages = service
@@ -60,7 +67,7 @@ export default function Tokens() {
             animate={{ opacity: 1, y: 0 }}
             className="text-xs uppercase tracking-widest text-gold-brand mb-3"
           >
-            Authorised Agent Channel
+            AI model procurement
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -68,7 +75,7 @@ export default function Tokens() {
             transition={{ delay: 0.08 }}
             className="text-4xl sm:text-5xl font-bold text-white mb-4"
           >
-            LLM Token Programme
+            AI Token Desk
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -76,8 +83,7 @@ export default function Tokens() {
             transition={{ delay: 0.16 }}
             className="text-white/50 max-w-2xl mx-auto text-lg font-light leading-relaxed"
           >
-            Provisioned capacity across the world's leading model providers, at preferential
-            corporate rates. Three steps from selection to settlement.
+            Explore model options and request a quote for your team. Online payment is currently unavailable.
           </motion.p>
           <motion.div
             initial={{ opacity: 0 }}
@@ -106,8 +112,13 @@ export default function Tokens() {
               <div key={i} className="h-32 rounded-2xl glass animate-pulse" />
             ))}
           </div>
+        ) : isError ? (
+          <p className="text-white/70">The catalog is temporarily unavailable. <Link className="text-gold-brand underline" to="/contact">Contact us for a quote</Link>.</p>
         ) : step === 0 ? (
-          <LLMStep services={services} onSelect={handleSelectService} />
+          <>
+            {services.length === 0 && <p className="mb-5 text-white/60">Model families for inquiry. Availability and pricing are confirmed by our team.</p>}
+            <LLMStep services={services.length ? services : inquiryModels} onSelect={handleSelectService} />
+          </>
         ) : step === 1 ? (
           <PackageStep
             service={service}
