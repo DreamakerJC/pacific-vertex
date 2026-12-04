@@ -150,6 +150,7 @@ export default function Projects() {
                         )}
                       </div>
 
+                      {project.images?.[0] && <img src={project.images[0]} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-4 aspect-[16/9] w-full rounded-lg object-cover" />}
                       <h3 className="text-lg font-semibold text-white mb-2 relative">{tCopy(project.name)}</h3>
                       <p className="text-white/45 text-sm leading-relaxed mb-5 line-clamp-3 relative">{tCopy(project.short_description)}</p>
 
