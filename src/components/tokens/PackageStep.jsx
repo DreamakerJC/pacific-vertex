@@ -19,7 +19,7 @@ export default function PackageStep({ service, packages, onSelect, onBack }) {
           <h3 className="text-lg font-semibold text-white">{service.provider}</h3>
           <span className="text-sm text-white/50">{service.model}</span>
           <span className="text-xs px-2 py-0.5 rounded-md bg-gold-brand/15 text-gold-brand font-semibold">
-            {service.discount_percent ?? 0}% off
+            {service.discount_percent == null ? 'Quote on request' : service.discount_percent + '% off'}
           </span>
         </div>
       </div>
@@ -27,7 +27,7 @@ export default function PackageStep({ service, packages, onSelect, onBack }) {
       {packages.length === 0 ? (
         <div className="text-center py-16 text-white/35">
           <p className="mb-2">No packages are published for this model yet.</p>
-          <p className="text-sm text-white/25">Please contact us for a tailored allocation.</p>
+          <button type="button" onClick={() => onSelect(null)} className="mt-3 rounded-xl bg-gold-brand px-5 py-2.5 font-semibold text-navy">Request a custom package</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -56,6 +56,7 @@ export default function PackageStep({ service, packages, onSelect, onBack }) {
           ))}
         </div>
       )}
+      {packages.length > 0 && <button type="button" onClick={() => onSelect(null)} className="mt-5 text-sm text-gold-brand">Request a custom package</button>}
     </div>
   );
 }
