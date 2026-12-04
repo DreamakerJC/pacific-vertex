@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '@/lib/i18n';
 
 export default function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const links = [
     ['/', t('footer.home')],
@@ -10,6 +10,8 @@ export default function Footer() {
     ['/projects', t('footer.projects')],
     ['/case-studies', t('footer.cases')],
     ['/contact', t('footer.contact')],
+    ['/ai-insights', { en: 'AI Insights', 'zh-CN': 'AI 洞察', 'zh-TW': 'AI 洞察', ja: 'AI インサイト' }[lang]],
+    ['/admin/tokens', { en: 'Admin sign in', 'zh-CN': '管理员登录', 'zh-TW': '管理員登入', ja: '管理者ログイン' }[lang]],
   ];
 
   return (
