@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
 import { MapPin, TrendingUp } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -14,6 +15,7 @@ const fadeUp = (delay = 0) => ({
 export default function CaseStudies() {
   const [filterProject, setFilterProject] = useState('All');
   const [filterCategory, setFilterCategory] = useState('All');
+  const { t, tCat } = useI18n();
 
   const { data: caseStudies = [], isLoading } = useQuery({
     queryKey: ['caseStudies'],
@@ -40,10 +42,10 @@ export default function CaseStudies() {
       <section className="relative py-16 overflow-hidden">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-green-brand/5 blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-          <motion.p {...fadeUp(0.1)} className="text-xs uppercase tracking-widest text-green-brand mb-3">Results</motion.p>
-          <motion.h1 {...fadeUp(0.2)} className="text-4xl sm:text-5xl font-bold text-white mb-4">Case Studies</motion.h1>
+          <motion.p {...fadeUp(0.1)} className="text-xs uppercase tracking-widest text-green-brand mb-3">{t('cases.label')}</motion.p>
+          <motion.h1 {...fadeUp(0.2)} className="text-4xl sm:text-5xl font-bold text-white mb-4">{t('cases.title')}</motion.h1>
           <motion.p {...fadeUp(0.3)} className="text-white/50 max-w-xl mx-auto font-light text-lg">
-            Real-world impact across technology, industry, and capital.
+            {t('cases.subtitle')}
           </motion.p>
         </div>
       </section>
@@ -59,7 +61,7 @@ export default function CaseStudies() {
                 filterCategory === cat ? 'bg-green-brand text-navy' : 'glass text-white/60 hover:text-white'
               }`}
             >
-              {cat}
+              {cat === 'All' ? t('common.all') : tCat(cat)}
             </button>
           ))}
         </div>
@@ -74,7 +76,7 @@ export default function CaseStudies() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 text-white/30">
             <TrendingUp size={40} className="mx-auto mb-4 opacity-30" />
-            <p>No case studies yet.</p>
+            <p>{t('cases.empty')}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -98,7 +100,7 @@ export default function CaseStudies() {
                   </div>
                   {cs.project_category && (
                     <span className="inline-block mb-3 text-xs text-green-brand bg-green-brand/10 px-2.5 py-1 rounded-full">
-                      {cs.project_category}
+                      {tCat(cs.project_category)}
                     </span>
                   )}
                   {cs.description && (

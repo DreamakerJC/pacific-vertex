@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Coins } from 'lucide-react';
 import { formatTokens, formatPrice } from '@/lib/tokenFormat';
+import { useI18n } from '@/lib/i18n';
 
 export default function PackageStep({ service, packages, onSelect, onBack }) {
+  const { t } = useI18n();
+
   return (
     <div>
       <button
@@ -10,24 +13,24 @@ export default function PackageStep({ service, packages, onSelect, onBack }) {
         onClick={onBack}
         className="inline-flex items-center gap-1.5 text-sm text-white/45 hover:text-white transition-colors mb-6"
       >
-        <ArrowLeft size={14} /> Change model
+        <ArrowLeft size={14} /> {t('tokens.changeModel')}
       </button>
 
       <div className="mb-8 p-5 rounded-2xl glass">
-        <p className="text-[11px] uppercase tracking-widest text-white/35 mb-1.5">Selected model</p>
+        <p className="text-[11px] uppercase tracking-widest text-white/35 mb-1.5">{t('tokens.selectedModel')}</p>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h3 className="text-lg font-semibold text-white">{service.provider}</h3>
           <span className="text-sm text-white/50">{service.model}</span>
           <span className="text-xs px-2 py-0.5 rounded-md bg-gold-brand/15 text-gold-brand font-semibold">
-            {service.discount_percent == null ? 'Quote on request' : service.discount_percent + '% off'}
+            {service.discount_percent == null ? t('common.quoteOnRequest') : t('common.pctOff', { n: service.discount_percent })}
           </span>
         </div>
       </div>
 
       {packages.length === 0 ? (
         <div className="text-center py-16 text-white/35">
-          <p className="mb-2">No packages are published for this model yet.</p>
-          <button type="button" onClick={() => onSelect(null)} className="mt-3 rounded-xl bg-gold-brand px-5 py-2.5 font-semibold text-navy">Request a custom package</button>
+          <p className="mb-2">{t('tokens.noPackages')}</p>
+          <button type="button" onClick={() => onSelect(null)} className="mt-3 rounded-xl bg-gold-brand px-5 py-2.5 font-semibold text-navy">{t('tokens.custom')}</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -48,15 +51,15 @@ export default function PackageStep({ service, packages, onSelect, onBack }) {
               <p className="text-2xl font-bold text-gold-brand mb-1">
                 {formatPrice(pkg.price, pkg.currency)}
               </p>
-              <p className="text-sm text-white/45 mb-5">{formatTokens(pkg.token_amount)} tokens</p>
+              <p className="text-sm text-white/45 mb-5">{formatTokens(pkg.token_amount)} {t('common.tokens')}</p>
               <span className="mt-auto flex items-center gap-1.5 text-sm font-medium text-white/40 group-hover:text-white transition-colors">
-                Select <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                {t('common.select')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </span>
             </motion.button>
           ))}
         </div>
       )}
-      {packages.length > 0 && <button type="button" onClick={() => onSelect(null)} className="mt-5 text-sm text-gold-brand">Request a custom package</button>}
+      {packages.length > 0 && <button type="button" onClick={() => onSelect(null)} className="mt-5 text-sm text-gold-brand">{t('tokens.custom')}</button>}
     </div>
   );
 }

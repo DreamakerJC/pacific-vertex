@@ -8,23 +8,25 @@ import StepIndicator from '@/components/tokens/StepIndicator';
 import LLMStep from '@/components/tokens/LLMStep';
 import PackageStep from '@/components/tokens/PackageStep';
 import CheckoutStep from '@/components/tokens/CheckoutStep';
+import { useI18n } from '@/lib/i18n';
 
-const STEPS = ['Select your LLM', 'Choose a package', 'Request a quote'];
+const STEPS = ['tokens.step1', 'tokens.step2', 'tokens.step3'];
 
 const inquiryModels = [
-  { id: 'gpt-inquiry', provider: 'OpenAI', model: 'GPT', help_note: 'Tell us which GPT model you need, along with expected input and output volume.' },
-  { id: 'claude-inquiry', provider: 'Anthropic', model: 'Claude', help_note: 'Include your preferred Claude model and expected context or document size.' },
-  { id: 'gemini-inquiry', provider: 'Google', model: 'Gemini', help_note: 'Tell us whether your workload uses text, images or video and which region you need.' },
-  { id: 'deepseek-inquiry', provider: 'DeepSeek', model: 'DeepSeek', help_note: 'Tell us whether your workload needs general chat or reasoning and which region you need.' },
+  { id: 'gpt-inquiry', provider: 'OpenAI', model: 'GPT', noteKey: 'tokens.im_gpt' },
+  { id: 'claude-inquiry', provider: 'Anthropic', model: 'Claude', noteKey: 'tokens.im_claude' },
+  { id: 'gemini-inquiry', provider: 'Google', model: 'Gemini', noteKey: 'tokens.im_gemini' },
+  { id: 'deepseek-inquiry', provider: 'DeepSeek', model: 'DeepSeek', noteKey: 'tokens.im_deepseek' },
 ];
 
 const howItWorks = [
-  { icon: Cpu, title: 'Select your LLM', text: 'Compare model families and open the help note for each option.' },
-  { icon: Wallet, title: 'Choose a package', text: 'Choose a published package or request a custom allocation.' },
-  { icon: ShieldCheck, title: 'Request a quote', text: 'Send your selection for a quote. Our team can confirm availability, pricing and activation terms.' },
+  { icon: Cpu, titleKey: 'tokens.how1t', textKey: 'tokens.how1d' },
+  { icon: Wallet, titleKey: 'tokens.how2t', textKey: 'tokens.how2d' },
+  { icon: ShieldCheck, titleKey: 'tokens.how3t', textKey: 'tokens.how3d' },
 ];
 
 export default function Tokens() {
+  const { t } = useI18n();
   const [step, setStep] = useState(0);
   const [service, setService] = useState(null);
   const [pkg, setPkg] = useState(null);
@@ -67,7 +69,7 @@ export default function Tokens() {
             animate={{ opacity: 1, y: 0 }}
             className="text-xs uppercase tracking-widest text-gold-brand mb-3"
           >
-            AI model procurement
+            {t('tokens.label')}
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -75,7 +77,7 @@ export default function Tokens() {
             transition={{ delay: 0.08 }}
             className="text-4xl sm:text-5xl font-bold text-white mb-4"
           >
-            AI Token Desk
+            {t('tokens.title')}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -83,7 +85,7 @@ export default function Tokens() {
             transition={{ delay: 0.16 }}
             className="text-white/50 max-w-2xl mx-auto text-lg font-light leading-relaxed"
           >
-            Explore model options and request a quote for your team. Online payment is currently unavailable.
+            {t('tokens.subtitle')}
           </motion.p>
           <motion.div
             initial={{ opacity: 0 }}
@@ -92,11 +94,11 @@ export default function Tokens() {
             className="flex flex-wrap items-center justify-center gap-4 mt-7 text-xs text-white/35"
           >
             <Link to="/discounts" className="hover:text-gold-brand transition-colors underline underline-offset-4">
-              View full rate card
+              {t('tokens.rateCard')}
             </Link>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <Link to="/authorized-agent" className="hover:text-gold-brand transition-colors underline underline-offset-4">
-              Why buy through us
+              {t('tokens.whyBuy')}
             </Link>
           </motion.div>
         </div>
@@ -104,7 +106,7 @@ export default function Tokens() {
 
       {/* Flow */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
-        <StepIndicator steps={STEPS} current={step} />
+        <StepIndicator steps={STEPS.map((key) => t(key))} current={step} />
 
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -113,11 +115,14 @@ export default function Tokens() {
             ))}
           </div>
         ) : isError ? (
-          <p className="text-white/70">The catalog is temporarily unavailable. <Link className="text-gold-brand underline" to="/contact">Contact us for a quote</Link>.</p>
+          <p className="text-white/70">{t('tokens.error')} <Link className="text-gold-brand underline" to="/contact">{t('tokens.contactQuote')}</Link>.</p>
         ) : step === 0 ? (
           <>
-            {services.length === 0 && <p className="mb-5 text-white/60">Model families for inquiry. Availability and pricing are confirmed by our team.</p>}
-            <LLMStep services={services.length ? services : inquiryModels} onSelect={handleSelectService} />
+            {services.length === 0 && <p className="mb-5 text-white/60">{t('tokens.inquiryNote')}</p>}
+            <LLMStep
+              services={services.length ? services : inquiryModels.map((m) => ({ ...m, help_note: t(m.noteKey) }))}
+              onSelect={handleSelectService}
+            />
           </>
         ) : step === 1 ? (
           <PackageStep
@@ -135,13 +140,13 @@ export default function Tokens() {
       <section className="border-t border-white/5 py-20">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
-            <p className="text-xs uppercase tracking-widest text-white/40 mb-3">Help</p>
-            <h2 className="text-3xl font-bold text-white">How to open an allocation</h2>
+            <p className="text-xs uppercase tracking-widest text-white/40 mb-3">{t('tokens.helpLabel')}</p>
+            <h2 className="text-3xl font-bold text-white">{t('tokens.howTitle')}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {howItWorks.map(({ icon: Icon, title, text }, i) => (
+            {howItWorks.map(({ icon: Icon, titleKey, textKey }, i) => (
               <motion.div
-                key={title}
+                key={titleKey}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -154,8 +159,8 @@ export default function Tokens() {
                   </div>
                   <span className="text-xs font-mono text-white/25">0{i + 1}</span>
                 </div>
-                <h3 className="font-semibold text-white mb-2">{title}</h3>
-                <p className="text-sm text-white/45 leading-relaxed">{text}</p>
+                <h3 className="font-semibold text-white mb-2">{t(titleKey)}</h3>
+                <p className="text-sm text-white/45 leading-relaxed">{t(textKey)}</p>
               </motion.div>
             ))}
           </div>
@@ -163,15 +168,15 @@ export default function Tokens() {
             <div className="flex items-start gap-3">
               <HelpCircle size={18} className="text-green-brand mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-medium text-white">Need help opening your account?</p>
-                <p className="text-sm text-white/45">Our desk will scope volume, regions and invoicing with you.</p>
+                <p className="text-sm font-medium text-white">{t('tokens.needHelp')}</p>
+                <p className="text-sm text-white/45">{t('tokens.needHelpBody')}</p>
               </div>
             </div>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-brand text-navy text-sm font-semibold hover:bg-gold-light transition-colors shrink-0"
             >
-              Request onboarding <ArrowRight size={14} />
+              {t('tokens.onboarding')} <ArrowRight size={14} />
             </Link>
           </div>
         </div>

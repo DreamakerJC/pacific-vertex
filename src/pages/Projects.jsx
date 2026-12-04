@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Cpu, Factory, TrendingUp } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 const categories = ['All', 'Tech & AI', 'Industry', 'Asset / RWA'];
 
@@ -38,6 +39,7 @@ export default function Projects() {
   const [searchParams] = useSearchParams();
   const defaultCat = searchParams.get('category') || 'All';
   const [active, setActive] = useState(categories.includes(defaultCat) ? defaultCat : 'All');
+  const { t, tCat } = useI18n();
 
   const { data: projects = [], isLoading } = useQuery({
     queryKey: ['projects'],
@@ -52,10 +54,10 @@ export default function Projects() {
       <section className="relative py-16 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-blue-500/6 blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-          <motion.p {...fadeUp(0.1)} className="text-xs uppercase tracking-widest text-green-brand mb-3">Our Work</motion.p>
-          <motion.h1 {...fadeUp(0.2)} className="text-4xl sm:text-5xl font-bold text-white mb-4">Projects & Solutions</motion.h1>
+          <motion.p {...fadeUp(0.1)} className="text-xs uppercase tracking-widest text-green-brand mb-3">{t('projects.label')}</motion.p>
+          <motion.h1 {...fadeUp(0.2)} className="text-4xl sm:text-5xl font-bold text-white mb-4">{t('projects.title')}</motion.h1>
           <motion.p {...fadeUp(0.3)} className="text-white/50 max-w-xl mx-auto text-lg font-light">
-            From AI systems to industrial solutions and asset structuring.
+            {t('projects.subtitle')}
           </motion.p>
         </div>
       </section>
@@ -72,7 +74,7 @@ export default function Projects() {
                 active === cat ? 'bg-gold-brand text-navy' : 'glass text-white/60 hover:text-white'
               }`}
             >
-              {cat}
+              {cat === 'All' ? t('common.all') : tCat(cat)}
             </motion.button>
           ))}
         </div>
@@ -96,7 +98,7 @@ export default function Projects() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             className="text-center py-20 text-white/30"
           >
-            <p className="text-lg">No projects in this category yet.</p>
+            <p className="text-lg">{t('projects.empty')}</p>
           </motion.div>
         ) : (
           <AnimatePresence mode="wait">
@@ -143,7 +145,7 @@ export default function Projects() {
                             className="text-xs font-medium px-2.5 py-1 rounded-full"
                             style={{ color: config.color, backgroundColor: config.color + '15' }}
                           >
-                            {project.category}
+                            {tCat(project.category)}
                           </span>
                         )}
                       </div>
@@ -154,7 +156,7 @@ export default function Projects() {
                       <motion.span
                         className="flex items-center gap-1.5 text-sm font-medium text-white/40 group-hover:text-white transition-colors relative"
                       >
-                        View Details
+                        {t('common.viewDetails')}
                         <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-200" />
                       </motion.span>
                     </Link>

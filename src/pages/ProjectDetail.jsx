@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, MapPin, CheckCircle, Cpu, Factory, TrendingUp } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
 
 const categoryConfig = {
   'Tech & AI': { color: '#4A9EFF', icon: Cpu },
@@ -19,6 +20,7 @@ const fadeUp = (delay = 0) => ({
 
 export default function ProjectDetail() {
   const { id } = useParams();
+  const { t, tCat } = useI18n();
 
   const { data: project, isLoading } = useQuery({
     queryKey: ['project', id],
@@ -43,9 +45,9 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen bg-navy flex flex-col items-center justify-center gap-4">
-        <p className="text-white/50">Project not found.</p>
+        <p className="text-white/50">{t('detail.notFound')}</p>
         <Link to="/projects" className="text-gold-brand flex items-center gap-2 text-sm">
-          <ArrowLeft size={14} /> Back to Projects
+          <ArrowLeft size={14} /> {t('detail.back')}
         </Link>
       </div>
     );
@@ -60,7 +62,7 @@ export default function ProjectDetail() {
         {/* Back */}
         <motion.div {...fadeUp(0)} className="mb-10">
           <Link to="/projects" className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm transition-colors">
-            <ArrowLeft size={14} /> Back to Projects
+            <ArrowLeft size={14} /> {t('detail.back')}
           </Link>
         </motion.div>
 
@@ -72,7 +74,7 @@ export default function ProjectDetail() {
             </div>
             {project.category && (
               <span className="text-xs font-medium px-3 py-1 rounded-full" style={{ color: config.color, backgroundColor: config.color + '15' }}>
-                {project.category}
+                {tCat(project.category)}
               </span>
             )}
           </div>
@@ -85,7 +87,7 @@ export default function ProjectDetail() {
         {/* What is this */}
         {project.short_description && (
           <motion.section {...fadeUp(0.1)} className="mb-12 p-7 rounded-2xl glass">
-            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-3">Overview</h2>
+            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-3">{t('detail.overview')}</h2>
             <p className="text-white/80 leading-relaxed">{project.short_description}</p>
           </motion.section>
         )}
@@ -95,13 +97,13 @@ export default function ProjectDetail() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
             {project.problem && (
               <motion.div {...fadeUp(0.15)} className="p-7 rounded-2xl" style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.15)' }}>
-                <h2 className="text-xs uppercase tracking-widest text-red-400/70 mb-3">The Problem</h2>
+                <h2 className="text-xs uppercase tracking-widest text-red-400/70 mb-3">{t('detail.problem')}</h2>
                 <p className="text-white/75 leading-relaxed text-sm">{project.problem}</p>
               </motion.div>
             )}
             {project.solution && (
               <motion.div {...fadeUp(0.2)} className="p-7 rounded-2xl" style={{ background: 'rgba(0,196,140,0.06)', border: '1px solid rgba(0,196,140,0.15)' }}>
-                <h2 className="text-xs uppercase tracking-widest text-green-brand/70 mb-3">Our Solution</h2>
+                <h2 className="text-xs uppercase tracking-widest text-green-brand/70 mb-3">{t('detail.solution')}</h2>
                 <p className="text-white/75 leading-relaxed text-sm">{project.solution}</p>
               </motion.div>
             )}
@@ -111,7 +113,7 @@ export default function ProjectDetail() {
         {/* Steps */}
         {project.steps?.length > 0 && (
           <motion.section {...fadeUp(0.2)} className="mb-12">
-            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-6">How It Works</h2>
+            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-6">{t('detail.howItWorks')}</h2>
             <div className="space-y-4">
               {project.steps.map((step, i) => (
                 <div key={i} className="flex gap-5 p-5 rounded-xl glass">
@@ -131,7 +133,7 @@ export default function ProjectDetail() {
         {/* Value Points */}
         {project.value_points?.length > 0 && (
           <motion.section {...fadeUp(0.2)} className="mb-12">
-            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-6">Value Delivered</h2>
+            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-6">{t('detail.value')}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {project.value_points.map((point, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 rounded-xl glass">
@@ -146,7 +148,7 @@ export default function ProjectDetail() {
         {/* Case Studies */}
         {caseStudies.length > 0 && (
           <motion.section {...fadeUp(0.2)} className="mb-12">
-            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-6">Related Case Studies</h2>
+            <h2 className="text-xs uppercase tracking-widest text-white/40 mb-6">{t('detail.related')}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {caseStudies.map((cs) => (
                 <div key={cs.id} className="p-5 rounded-xl glass">
@@ -162,14 +164,14 @@ export default function ProjectDetail() {
 
         {/* CTA */}
         <motion.div {...fadeUp(0.2)} className="p-8 rounded-2xl text-center" style={{ background: 'linear-gradient(135deg, rgba(212,175,55,0.08), rgba(0,196,140,0.06))', border: '1px solid rgba(212,175,55,0.15)' }}>
-          <h3 className="text-xl font-bold text-white mb-2">Interested in This Solution?</h3>
-          <p className="text-white/50 text-sm mb-6">Let's discuss how we can tailor it to your business.</p>
+          <h3 className="text-xl font-bold text-white mb-2">{t('detail.interested')}</h3>
+          <p className="text-white/50 text-sm mb-6">{t('detail.interestedBody')}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/contact" className="px-7 py-3 rounded-xl bg-gold-brand text-navy font-semibold hover:bg-gold-light transition-colors flex items-center justify-center gap-2">
-              Request Demo <ArrowRight size={15} />
+              {t('detail.requestDemo')} <ArrowRight size={15} />
             </Link>
             <Link to="/contact" className="px-7 py-3 rounded-xl glass text-white font-medium hover:bg-white/8 transition-colors flex items-center justify-center gap-2">
-              Partner With Us
+              {t('detail.partner')}
             </Link>
           </div>
         </motion.div>

@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { ArrowLeft, Loader2, CheckCircle2, Send } from 'lucide-react';
 import { formatTokens, formatPrice } from '@/lib/tokenFormat';
+import { useI18n } from '@/lib/i18n';
 
 const inputClass =
   'w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm placeholder:text-white/25 focus:outline-none focus:border-gold-brand/50 transition-colors';
 
 export default function CheckoutStep({ service, pkg, onBack }) {
+  const { t } = useI18n();
   const [form, setForm] = useState({ customer_name: '', customer_email: '', company: '', notes: '' });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -22,12 +24,12 @@ export default function CheckoutStep({ service, pkg, onBack }) {
     try {
       const name = form.customer_name.trim();
       if (!name) {
-        setError('Enter your full name.');
+        setError(t('tokens.nameErr'));
         return;
       }
       const packageDetails = pkg
-        ? pkg.label + ' · ' + formatTokens(pkg.token_amount) + ' tokens'
-        : 'Custom allocation';
+        ? pkg.label + ' · ' + formatTokens(pkg.token_amount) + ' ' + t('common.tokens')
+        : t('tokens.customAlloc');
       await base44.entities.ContactSubmission.create({
         name,
         email: form.customer_email.trim(),
@@ -37,7 +39,7 @@ export default function CheckoutStep({ service, pkg, onBack }) {
       });
       setSent(true);
     } catch {
-      setError('We could not submit your inquiry. Please try again.');
+      setError(t('tokens.submitErr'));
     } finally {
       setSubmitting(false);
     }
@@ -53,11 +55,11 @@ export default function CheckoutStep({ service, pkg, onBack }) {
         <div className="w-14 h-14 rounded-full bg-green-brand/15 border border-green-brand/30 flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 size={26} className="text-green-brand" />
         </div>
-        <h3 className="text-2xl font-bold text-white mb-2">Inquiry received</h3>
+        <h3 className="text-2xl font-bold text-white mb-2">{t('tokens.received')}</h3>
         <p className="text-white/50 text-sm mb-6 leading-relaxed">
-          Thanks. Our team will use the email you provided to follow up about your selection.
+          {t('tokens.receivedBody')}
         </p>
-        <button type="button" onClick={onBack} className="rounded-xl border border-white/15 px-6 py-2.5 text-sm text-white">Return to packages</button>
+        <button type="button" onClick={onBack} className="rounded-xl border border-white/15 px-6 py-2.5 text-sm text-white">{t('tokens.returnPackages')}</button>
       </motion.div>
     );
   }
@@ -69,46 +71,46 @@ export default function CheckoutStep({ service, pkg, onBack }) {
         onClick={onBack}
         className="inline-flex items-center gap-1.5 text-sm text-white/45 hover:text-white transition-colors mb-6"
       >
-        <ArrowLeft size={14} /> Change package
+        <ArrowLeft size={14} /> {t('tokens.changePackage')}
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         {/* Inquiry summary */}
         <div className="lg:col-span-2 p-6 rounded-2xl glass h-fit">
-          <p className="text-[11px] uppercase tracking-widest text-white/35 mb-4">Inquiry summary</p>
+          <p className="text-[11px] uppercase tracking-widest text-white/35 mb-4">{t('tokens.summary')}</p>
           <div className="space-y-3 text-sm">
-            <Row label="Provider" value={service.provider} />
-            <Row label="Model" value={service.model} />
-            <Row label="Package" value={pkg?.label || 'Custom allocation'} />
-            {pkg && <Row label="Tokens" value={formatTokens(pkg.token_amount)} />}
+            <Row label={t('tokens.provider')} value={service.provider} />
+            <Row label={t('tokens.model')} value={service.model} />
+            <Row label={t('tokens.pkg')} value={pkg?.label || t('tokens.customAlloc')} />
+            {pkg && <Row label={t('tokens.tokensLabel')} value={formatTokens(pkg.token_amount)} />}
           </div>
           {pkg && <div className="border-t border-white/8 mt-4 pt-4">
-            <Row label="Listed price" value={formatPrice(pkg.price, pkg.currency)} />
+            <Row label={t('tokens.price')} value={formatPrice(pkg.price, pkg.currency)} />
           </div>}
-          <p className="mt-4 text-sm text-white/50">Online payment is currently unavailable.</p>
+          <p className="mt-4 text-sm text-white/50">{t('tokens.online')}</p>
         </div>
 
         {/* Details form */}
         <form onSubmit={handleSubmit} className="lg:col-span-3 p-6 rounded-2xl glass space-y-4">
-          <p className="text-[11px] uppercase tracking-widest text-white/35 mb-1">Your details</p>
+          <p className="text-[11px] uppercase tracking-widest text-white/35 mb-1">{t('tokens.details')}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="Full name" required>
+            <Field label={t('tokens.fullName')} required>
               <input className={inputClass} value={form.customer_name} onChange={set('customer_name')} required maxLength={120} placeholder="Jane Chen" />
             </Field>
-            <Field label="Work email" required>
+            <Field label={t('tokens.workEmail')} required>
               <input type="email" className={inputClass} value={form.customer_email} onChange={set('customer_email')} required maxLength={254} placeholder="jane@company.com" />
             </Field>
           </div>
-          <Field label="Company">
-            <input className={inputClass} value={form.company} onChange={set('company')} maxLength={150} placeholder="Optional" />
+          <Field label={t('tokens.company')}>
+            <input className={inputClass} value={form.company} onChange={set('company')} maxLength={150} placeholder={t('tokens.optional')} />
           </Field>
-          <Field label="Anything we should know?">
+          <Field label={t('tokens.notes')}>
             <textarea
               rows={3} maxLength={2000}
               className={`${inputClass} resize-none`}
               value={form.notes}
               onChange={set('notes')}
-              placeholder="Monthly volume, regions, compliance requirements…"
+              placeholder={t('tokens.notesPh')}
             />
           </Field>
 
@@ -122,10 +124,10 @@ export default function CheckoutStep({ service, pkg, onBack }) {
             className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-brand text-navy font-semibold hover:bg-gold-light transition-colors disabled:opacity-60"
           >
             {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
-            {submitting ? 'Submitting…' : 'Send inquiry'}
+            {submitting ? t('tokens.submitting') : t('tokens.submit')}
           </button>
           <p className="text-[11px] text-white/30 text-center leading-relaxed">
-            We’ll use your contact details to respond to this inquiry.
+            {t('tokens.disclaimer')}
           </p>
         </form>
       </div>

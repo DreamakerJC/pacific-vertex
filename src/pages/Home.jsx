@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { ArrowRight, Cpu, Factory, TrendingUp, MapPin, ChevronRight } from 'lucide-react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
+import { useI18n } from '@/lib/i18n';
 
 /* ── Animation variants ── */
 const staggerContainer = {
@@ -29,9 +30,9 @@ const fadeUp = (delay = 0) => ({
 });
 
 const pillars = [
-  { icon: Cpu,        color: '#4A9EFF', label: 'Tech & AI Solutions',       desc: 'We build smart systems that automate operations and scale businesses.',         link: '/projects?category=Tech+%26+AI' },
-  { icon: Factory,    color: '#00C48C', label: 'Industry & Smart Solutions', desc: 'We connect technology with real-world industries for scalable growth.',          link: '/projects?category=Industry' },
-  { icon: TrendingUp, color: '#D4AF37', label: 'Asset & RWA Advisory',       desc: 'We transform assets into structured financial opportunities.',                   link: '/projects?category=Asset+%2F+RWA' },
+  { icon: Cpu,        color: '#4A9EFF', titleKey: 'home.pillar1Title', descKey: 'home.pillar1Desc', link: '/projects?category=Tech+%26+AI' },
+  { icon: Factory,    color: '#00C48C', titleKey: 'home.pillar2Title', descKey: 'home.pillar2Desc', link: '/projects?category=Industry' },
+  { icon: TrendingUp, color: '#D4AF37', titleKey: 'home.pillar3Title', descKey: 'home.pillar3Desc', link: '/projects?category=Asset+%2F+RWA' },
 ];
 
 /* ── Magnetic hover card ── */
@@ -72,6 +73,7 @@ function MagneticCard({ children, className, color }) {
 }
 
 export default function Home() {
+  const { t } = useI18n();
   const heroRef = useRef(null);
   const { scrollY } = useScroll();
 
@@ -111,29 +113,29 @@ export default function Home() {
         <motion.div style={{ y: heroContentY }} className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-16">
           <motion.div {...fadeUp(0.1)} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8">
             <span className="w-2 h-2 rounded-full bg-green-brand animate-pulse" />
-            <span className="text-xs font-medium tracking-widest text-white/60 uppercase">Pacific Vertex</span>
+            <span className="text-xs font-medium tracking-widest text-white/60 uppercase">{t('home.badge')}</span>
           </motion.div>
 
           <motion.h1 {...fadeUp(0.2)} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight mb-6">
-            Building the Bridge Between{' '}
+            {t('home.title1')}{' '}
             <span className="block mt-2">
-              <span className="text-blue-400">Technology</span>,{' '}
-              <span className="text-green-brand">Industry</span> &{' '}
-              <span className="text-gold-brand">Capital</span>
+              <span className="text-blue-400">{t('home.tech')}</span>{t('home.join1')}
+              <span className="text-green-brand">{t('home.industry')}</span>{t('home.join2')}
+              <span className="text-gold-brand">{t('home.capital')}</span>
             </span>
           </motion.h1>
 
           <motion.p {...fadeUp(0.35)} className="text-lg sm:text-xl text-white/55 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-            We help businesses grow, digitise assets, and unlock global opportunities.
+            {t('home.subtitle')}
           </motion.p>
 
           <motion.div {...fadeUp(0.5)} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/projects" className="px-8 py-3.5 rounded-xl border border-white/15 text-white font-medium hover:bg-white/5 transition-all duration-200 flex items-center justify-center gap-2 group">
-              Explore Projects
+              {t('home.explore')}
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link to="/contact" className="px-8 py-3.5 rounded-xl bg-gold-brand text-navy font-semibold hover:bg-gold-light transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-gold-brand/20">
-              Partner With Us
+              {t('home.partner')}
             </Link>
           </motion.div>
         </motion.div>
@@ -148,15 +150,15 @@ export default function Home() {
             transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
             className="w-px h-10 bg-gradient-to-b from-transparent to-white/60"
           />
-          <span className="text-[10px] uppercase tracking-widest text-white/60">Scroll</span>
+          <span className="text-[10px] uppercase tracking-widest text-white/60">{t('home.scroll')}</span>
         </motion.div>
       </section>
 
       {/* ── THREE PILLARS ── */}
       <section className="max-w-7xl mx-auto px-6 py-24">
         <motion.div {...fadeUp(0)} className="text-center mb-14">
-          <p className="text-xs uppercase tracking-widest text-white/40 mb-3">What We Do</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white">Three Core Pillars</h2>
+          <p className="text-xs uppercase tracking-widest text-white/40 mb-3">{t('home.whatWeDo')}</p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white">{t('home.pillarsTitle')}</h2>
         </motion.div>
 
         <motion.div
@@ -166,7 +168,7 @@ export default function Home() {
           viewport={{ once: true, amount: 0.2 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {pillars.map(({ icon: Icon, color, label, desc, link }, i) => (
+          {pillars.map(({ icon: Icon, color, titleKey, descKey, link }, i) => (
             <motion.div key={i} variants={cardReveal}>
               <MagneticCard color={color} className="group relative h-full">
                 <Link
@@ -184,10 +186,10 @@ export default function Home() {
                   >
                     <Icon size={22} style={{ color }} />
                   </div>
-                  <h3 className="text-lg font-semibold text-white mb-3">{label}</h3>
-                  <p className="text-white/50 text-sm leading-relaxed mb-5">{desc}</p>
+                  <h3 className="text-lg font-semibold text-white mb-3">{t(titleKey)}</h3>
+                  <p className="text-white/50 text-sm leading-relaxed mb-5">{t(descKey)}</p>
                   <span className="flex items-center gap-1.5 text-sm font-medium transition-colors" style={{ color }}>
-                    Learn more <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    {t('common.learnMore')} <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>
               </MagneticCard>
@@ -201,11 +203,11 @@ export default function Home() {
         <section className="max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
           <motion.div {...fadeUp(0)} className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="text-xs uppercase tracking-widest text-white/40 mb-3">Impact</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white">Featured Case Studies</h2>
+              <p className="text-xs uppercase tracking-widest text-white/40 mb-3">{t('home.impact')}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white">{t('home.featured')}</h2>
             </div>
             <Link to="/case-studies" className="text-gold-brand text-sm font-medium flex items-center gap-1.5 hover:gap-2.5 transition-all">
-              View all <ArrowRight size={14} />
+              {t('common.viewAll')} <ArrowRight size={14} />
             </Link>
           </motion.div>
 
@@ -237,7 +239,7 @@ export default function Home() {
                   )}
                   <p className="text-white/50 text-sm line-clamp-2 leading-relaxed">{cs.description}</p>
                   <div className="mt-4 flex items-center gap-1.5 text-gold-brand text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    View Case Study <ChevronRight size={12} />
+                    {t('home.viewCase')} <ChevronRight size={12} />
                   </div>
                 </Link>
               </motion.div>
@@ -256,11 +258,11 @@ export default function Home() {
           className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
         >
           {[
-            { value: '50+', label: 'Projects Delivered' },
-            { value: '20+', label: 'Countries Reached' },
-            { value: '$2B+', label: 'Assets Structured' },
-            { value: '99%', label: 'Client Satisfaction' },
-          ].map(({ value, label }, i) => (
+            { value: '50+', key: 'home.stat1' },
+            { value: '20+', key: 'home.stat2' },
+            { value: '$2B+', key: 'home.stat3' },
+            { value: '99%', key: 'home.stat4' },
+          ].map(({ value, key }, i) => (
             <motion.div
               key={i}
               variants={{
@@ -269,7 +271,7 @@ export default function Home() {
               }}
             >
               <p className="text-3xl font-bold text-gold-brand mb-1">{value}</p>
-              <p className="text-white/40 text-sm">{label}</p>
+              <p className="text-white/40 text-sm">{t(key)}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -278,13 +280,13 @@ export default function Home() {
       {/* ── CTA ── */}
       <section className="max-w-3xl mx-auto px-6 py-28 text-center">
         <motion.div {...fadeUp(0)}>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Build Something<br />Extraordinary?</h2>
-          <p className="text-white/50 mb-8 text-lg font-light">Let's unlock your next growth opportunity together.</p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">{t('home.ctaTitle1')}<br />{t('home.ctaTitle2')}</h2>
+          <p className="text-white/50 mb-8 text-lg font-light">{t('home.ctaSub')}</p>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2.5 px-10 py-4 rounded-xl bg-gold-brand text-navy font-semibold text-lg hover:bg-gold-light transition-all duration-200 shadow-xl shadow-gold-brand/20"
           >
-            Partner With Us <ArrowRight size={18} />
+            {t('home.partner')} <ArrowRight size={18} />
           </Link>
         </motion.div>
       </section>

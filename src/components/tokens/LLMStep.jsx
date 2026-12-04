@@ -1,11 +1,14 @@
 import { ArrowRight } from 'lucide-react';
 import HelpNote from './HelpNote';
+import { useI18n } from '@/lib/i18n';
 
 export default function LLMStep({ services, onSelect }) {
+  const { t } = useI18n();
+
   if (services.length === 0) {
     return (
       <div className="text-center py-20 text-white/30">
-        <p className="text-lg">No models are published yet.</p>
+        <p className="text-lg">{t('tokens.noModels')}</p>
       </div>
     );
   }
@@ -24,13 +27,13 @@ export default function LLMStep({ services, onSelect }) {
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <span className="px-2 py-1 rounded-md bg-gold-brand/15 text-gold-brand text-xs font-semibold">
-                {service.discount_percent == null ? 'On request' : service.discount_percent + '% off'}
+                {service.discount_percent == null ? t('common.onRequest') : t('common.pctOff', { n: service.discount_percent })}
               </span>
               <HelpNote note={service.help_note} />
             </div>
           </div>
           <button type="button" onClick={() => onSelect(service)} className="flex items-center gap-2 text-sm text-gold-brand">
-            Select model
+            {t('common.selectModel')}
             <ArrowRight
               size={14}
               className="text-white/25 group-hover:text-gold-brand group-hover:translate-x-1 transition-all shrink-0"

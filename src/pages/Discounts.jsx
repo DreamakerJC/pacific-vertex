@@ -5,8 +5,10 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search } from 'lucide-react';
 import HelpNote from '@/components/tokens/HelpNote';
+import { useI18n } from '@/lib/i18n';
 
 export default function Discounts() {
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
 
   const { data: services = [], isLoading } = useQuery({
@@ -29,13 +31,13 @@ export default function Discounts() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-green-brand/6 blur-[110px] pointer-events-none" />
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="text-xs uppercase tracking-widest text-green-brand mb-3">
-            Rate Card
+            {t('rates.label')}
           </motion.p>
           <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            Discount Schedule
+            {t('rates.title')}
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="text-white/50 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            Published retail discounts by model. Request a quote for current availability and package pricing.
+            {t('rates.subtitle')}
           </motion.p>
         </div>
       </section>
@@ -46,7 +48,7 @@ export default function Discounts() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search provider or model"
+            placeholder={t('rates.searchPh')}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-gold-brand/50 transition-colors"
           />
         </div>
@@ -56,9 +58,9 @@ export default function Discounts() {
             <table className="w-full text-sm min-w-[360px]">
               <thead>
                 <tr className="border-b border-white/8 text-left">
-                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">Provider</th>
-                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">Model</th>
-                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium text-right">Discount</th>
+                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">{t('rates.provider')}</th>
+                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">{t('rates.model')}</th>
+                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium text-right">{t('rates.discount')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -73,7 +75,7 @@ export default function Discounts() {
                 ) : filtered.length === 0 ? (
                   <tr>
                     <td colSpan={3} className="px-5 py-16 text-center text-white/30">
-                      {query ? 'No rates match that search.' : 'Retail rates are available by inquiry.'}
+                      {query ? t('rates.noMatch') : t('rates.byInquiry')}
                     </td>
                   </tr>
                 ) : (
@@ -90,7 +92,7 @@ export default function Discounts() {
                       <td className="px-5 py-3.5 text-white/60">{s.model}</td>
                       <td className="px-5 py-3.5 text-right">
                         <span className="inline-flex items-center gap-2">
-                          <span className="text-gold-brand font-semibold">{s.discount_percent == null ? 'On request' : s.discount_percent + '% off'}</span>
+                          <span className="text-gold-brand font-semibold">{s.discount_percent == null ? t('common.onRequest') : t('common.pctOff', { n: s.discount_percent })}</span>
                           <HelpNote note={s.help_note} />
                         </span>
                       </td>
@@ -103,17 +105,17 @@ export default function Discounts() {
         </div>
 
         <p className="text-xs text-white/25 mt-4 leading-relaxed">
-          Select the information icon for model details. A quote confirms the applicable retail rate.
+          {t('rates.hint')}
         </p>
 
         <div className="mt-12 p-8 rounded-2xl glass text-center">
-          <h2 className="text-2xl font-bold text-white mb-2">Need a quote?</h2>
-          <p className="text-white/45 mb-6 text-sm">Choose a model and tell us the allocation your team needs.</p>
+          <h2 className="text-2xl font-bold text-white mb-2">{t('rates.needQuote')}</h2>
+          <p className="text-white/45 mb-6 text-sm">{t('rates.needQuoteBody')}</p>
           <Link
             to="/tokens"
             className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-gold-brand text-navy font-semibold hover:bg-gold-light transition-colors"
           >
-            Open the token desk <ArrowRight size={16} />
+            {t('rates.open')} <ArrowRight size={16} />
           </Link>
         </div>
       </section>
