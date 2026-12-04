@@ -9,7 +9,7 @@ const inputClass =
 const empty = {
   provider: '',
   model: '',
-  resource_origin: '',
+  retail_verified: false,
   discount_percent: 0,
   help_note: '',
   is_active: true,
@@ -41,7 +41,7 @@ export default function ServiceFormDialog({ open, onOpenChange, record, onSaved 
       const payload = {
         provider: form.provider,
         model: form.model,
-        resource_origin: form.resource_origin,
+        retail_verified: form.retail_verified === true,
         discount_percent: Number(form.discount_percent) || 0,
         help_note: form.help_note,
         is_active: !!form.is_active,
@@ -76,13 +76,10 @@ export default function ServiceFormDialog({ open, onOpenChange, record, onSaved 
             </label>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <label className="block">
-              <span className="block text-xs text-white/45 mb-1.5">Resource origin</span>
-              <input className={inputClass} value={form.resource_origin} onChange={set('resource_origin')} placeholder="官转资源" />
-            </label>
+
             <label className="block">
               <span className="block text-xs text-white/45 mb-1.5">Discount %</span>
-              <input type="number" className={inputClass} value={form.discount_percent} onChange={set('discount_percent')} />
+              <input type="number" min="0" max="100" step="0.01" className={inputClass} value={form.discount_percent} onChange={set('discount_percent')} />
             </label>
           </div>
           <label className="block">
@@ -101,7 +98,8 @@ export default function ServiceFormDialog({ open, onOpenChange, record, onSaved 
           </div>
           {error && <p className="text-sm text-red-400">{error}</p>}
         </div>
-        <DialogFooter>
+        <label className="flex items-center gap-2 text-sm text-white"><input type="checkbox" checked={form.retail_verified === true} onChange={(event) => setForm((value) => ({ ...value, retail_verified: event.target.checked }))} /> Retail discount and public help text reviewed for publication</label>
+          <DialogFooter>
           <button onClick={() => onOpenChange(false)} className="px-4 py-2 rounded-lg border border-white/15 text-white/70 text-sm">
             Cancel
           </button>
