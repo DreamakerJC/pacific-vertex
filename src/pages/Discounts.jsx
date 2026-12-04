@@ -6,26 +6,20 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Search } from 'lucide-react';
 import HelpNote from '@/components/tokens/HelpNote';
 
-const originTone = {
-  官转资源: 'bg-blue-400/12 text-blue-300',
-  国际站资源: 'bg-gold-brand/12 text-gold-brand',
-  火山国际: 'bg-blue-400/12 text-blue-300',
-};
-
 export default function Discounts() {
   const [query, setQuery] = useState('');
 
   const { data: services = [], isLoading } = useQuery({
     queryKey: ['llm-services'],
     queryFn: () =>
-      base44.entities.LLMService.filter({ is_active: true }, { sort: 'sort_order', limit: 300 }).then((r) => r.items),
+      base44.entities.LLMService.filter({ is_active: true, retail_verified: true }, { sort: 'sort_order', limit: 300 }).then((r) => Array.isArray(r) ? r : r.items),
   });
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return services;
     return services.filter((s) =>
-      [s.provider, s.model, s.resource_origin, s.help_note].join(' ').toLowerCase().includes(q)
+      [s.provider, s.model, s.help_note].join(' ').toLowerCase().includes(q)
     );
   }, [services, query]);
 
@@ -41,8 +35,7 @@ export default function Discounts() {
             Discount Schedule
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="text-white/50 max-w-2xl mx-auto text-lg font-light leading-relaxed">
-            Every provider, model and resource origin we can provision, with the corporate
-            discount applied against official list pricing.
+            Published retail discounts by model. Request a quote for current availability and package pricing.
           </motion.p>
         </div>
       </section>
@@ -53,19 +46,18 @@ export default function Discounts() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search provider, model or resource"
+            placeholder="Search provider or model"
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-gold-brand/50 transition-colors"
           />
         </div>
 
         <div className="rounded-2xl glass overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[640px]">
+            <table className="w-full text-sm min-w-[360px]">
               <thead>
                 <tr className="border-b border-white/8 text-left">
                   <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">Provider</th>
                   <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">Model</th>
-                  <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium">Resource</th>
                   <th className="px-5 py-3.5 text-[11px] uppercase tracking-widest text-white/35 font-medium text-right">Discount</th>
                 </tr>
               </thead>
@@ -73,15 +65,15 @@ export default function Discounts() {
                 {isLoading ? (
                   [...Array(8)].map((_, i) => (
                     <tr key={i} className="border-b border-white/5">
-                      <td colSpan={4} className="px-5 py-4">
+                      <td colSpan={3} className="px-5 py-4">
                         <div className="h-4 rounded bg-white/5 animate-pulse" />
                       </td>
                     </tr>
                   ))
                 ) : filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-5 py-16 text-center text-white/30">
-                      No rates match that search.
+                    <td colSpan={3} className="px-5 py-16 text-center text-white/30">
+                      {query ? 'No rates match that search.' : 'Retail rates are available by inquiry.'}
                     </td>
                   </tr>
                 ) : (
@@ -96,14 +88,9 @@ export default function Discounts() {
                     >
                       <td className="px-5 py-3.5 text-white font-medium whitespace-nowrap">{s.provider}</td>
                       <td className="px-5 py-3.5 text-white/60">{s.model}</td>
-                      <td className="px-5 py-3.5">
-                        <span className={`inline-block px-2.5 py-1 rounded-md text-xs whitespace-nowrap ${originTone[s.resource_origin] || 'bg-white/[0.06] text-white/50'}`}>
-                          {s.resource_origin || '—'}
-                        </span>
-                      </td>
                       <td className="px-5 py-3.5 text-right">
                         <span className="inline-flex items-center gap-2">
-                          <span className="text-gold-brand font-semibold">{s.discount_percent ?? 0}%</span>
+                          <span className="text-gold-brand font-semibold">{s.discount_percent == null ? 'On request' : s.discount_percent + '% off'}</span>
                           <HelpNote note={s.help_note} />
                         </span>
                       </td>
@@ -116,12 +103,12 @@ export default function Discounts() {
         </div>
 
         <p className="text-xs text-white/25 mt-4 leading-relaxed">
-          Rates are indicative and confirmed at order time. Hover the info icon beside any discount for notes on that resource.
+          Select the information icon for model details. A quote confirms the applicable retail rate.
         </p>
 
         <div className="mt-12 p-8 rounded-2xl glass text-center">
-          <h2 className="text-2xl font-bold text-white mb-2">Ready to provision?</h2>
-          <p className="text-white/45 mb-6 text-sm">Pick your model, choose an allocation and we handle the rest.</p>
+          <h2 className="text-2xl font-bold text-white mb-2">Need a quote?</h2>
+          <p className="text-white/45 mb-6 text-sm">Choose a model and tell us the allocation your team needs.</p>
           <Link
             to="/tokens"
             className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-gold-brand text-navy font-semibold hover:bg-gold-light transition-colors"
