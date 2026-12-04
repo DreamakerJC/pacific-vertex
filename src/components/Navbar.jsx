@@ -7,7 +7,7 @@ const navLinks = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/tokens', label: 'Token Desk' },
-  { to: '/authorized-agent', label: 'Agent' },
+  { to: '/authorized-agent', label: 'AI Procurement' },
   { to: '/discounts', label: 'Rate Card' },
   { to: '/case-studies', label: 'Case Studies' },
   { to: '/contact', label: 'Contact' },
@@ -44,7 +44,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-5">
           {navLinks.map(({ to, label }) => (
             <NavLink
               key={to}
@@ -68,7 +68,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-white/80 hover:text-white p-2"
+          className="lg:hidden text-white/80 hover:text-white p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -82,7 +82,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-navy-mid border-t border-white/8 overflow-hidden"
+            className="lg:hidden bg-navy-mid border-t border-white/8 overflow-hidden"
           >
             <nav className="px-6 py-4 flex flex-col gap-3">
               {navLinks.map(({ to, label }) => (
