@@ -85,6 +85,7 @@ export default function CaseStudies() {
                 <div className="p-7 rounded-2xl glass glass-hover transition-all duration-300 h-full">
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div>
+                      {cs.images?.[0] && <img src={cs.images[0]} alt="" loading="lazy" referrerPolicy="no-referrer" className="mb-4 aspect-[16/9] w-full rounded-lg object-cover" />}
                       <h3 className="text-lg font-semibold text-white">{tCopy(cs.project_name)}</h3>
                       {cs.location && (
                         <div className="flex items-center gap-1.5 text-white/40 text-xs mt-1">
