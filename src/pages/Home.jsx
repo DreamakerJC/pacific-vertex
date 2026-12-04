@@ -73,7 +73,7 @@ function MagneticCard({ children, className, color }) {
 }
 
 export default function Home() {
-  const { t, tCopy } = useI18n();
+  const { t, tCopy, lang } = useI18n();
   const heroRef = useRef(null);
   const { scrollY } = useScroll();
 
@@ -152,6 +152,7 @@ export default function Home() {
           />
           <span className="text-[10px] uppercase tracking-widest text-white/60">{t('home.scroll')}</span>
         </motion.div>
+      <div className="relative z-10 mx-auto mt-8 flex max-w-6xl justify-center px-6"><Link to="/ai-insights" className="rounded-lg border border-cyan-300/40 bg-navy/60 px-4 py-2 text-sm text-cyan-100">{ {en: 'AI usage and savings calculator', 'zh-CN': 'AI 用量和节省估算', 'zh-TW': 'AI 用量與節省估算', ja: 'AI 利用状況と削減額の試算'}[lang] }</Link></div>
       </section>
 
       {/* ── THREE PILLARS ── */}
