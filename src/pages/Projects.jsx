@@ -39,7 +39,7 @@ export default function Projects() {
   const [searchParams] = useSearchParams();
   const defaultCat = searchParams.get('category') || 'All';
   const [active, setActive] = useState(categories.includes(defaultCat) ? defaultCat : 'All');
-  const { t, tCat } = useI18n();
+  const { t, tCat, tCopy } = useI18n();
 
   const { data: projects = [], isLoading } = useQuery({
     queryKey: ['projects'],
@@ -150,8 +150,8 @@ export default function Projects() {
                         )}
                       </div>
 
-                      <h3 className="text-lg font-semibold text-white mb-2 relative">{project.name}</h3>
-                      <p className="text-white/45 text-sm leading-relaxed mb-5 line-clamp-3 relative">{project.short_description}</p>
+                      <h3 className="text-lg font-semibold text-white mb-2 relative">{tCopy(project.name)}</h3>
+                      <p className="text-white/45 text-sm leading-relaxed mb-5 line-clamp-3 relative">{tCopy(project.short_description)}</p>
 
                       <motion.span
                         className="flex items-center gap-1.5 text-sm font-medium text-white/40 group-hover:text-white transition-colors relative"
