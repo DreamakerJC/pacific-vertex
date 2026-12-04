@@ -9,7 +9,7 @@ import PackageFormDialog from '@/components/admin/PackageFormDialog';
 const TABS = [
   { key: 'packages', label: 'Packages' },
   { key: 'services', label: 'Rate card' },
-  { key: 'orders', label: 'Orders' },
+  { key: 'orders', label: 'Legacy orders' },
 ];
 
 const statusTone = {
@@ -128,7 +128,7 @@ export default function AdminTokens() {
           <div className="overflow-x-auto">
             {tab === 'services' && (
               <table className="w-full text-sm min-w-[720px]">
-                <Head cols={['Provider', 'Model', 'Resource', 'Discount', 'Published', '']} />
+                <Head cols={['Provider', 'Model', 'Internal source', 'Discount', 'Published', '']} />
                 <tbody>
                   {services.map((s) => (
                     <tr key={s.id} className="border-b border-white/5 last:border-0">
@@ -136,7 +136,7 @@ export default function AdminTokens() {
                       <Td className="text-white/60">{s.model}</Td>
                       <Td className="text-white/50">{s.resource_origin}</Td>
                       <Td className="text-gold-brand font-semibold">{s.discount_percent}%</Td>
-                      <Td className="text-white/40">{s.is_active ? 'Yes' : 'No'}</Td>
+                      <Td className="text-white/40">{(s.is_active && s.retail_verified) ? 'Yes' : 'No'}</Td>
                       <Td>
                         <RowActions
                           onEdit={() => setServiceDialog({ open: true, record: s })}
@@ -161,7 +161,7 @@ export default function AdminTokens() {
                       <Td className="text-white/60">{p.label}</Td>
                       <Td className="text-white/60">{formatTokens(p.token_amount)}</Td>
                       <Td className="text-gold-brand font-semibold">{formatPrice(p.price, p.currency)}</Td>
-                      <Td className="text-white/40">{p.is_active ? 'Yes' : 'No'}</Td>
+                      <Td className="text-white/40">{(p.is_active && p.retail_verified) ? 'Yes' : 'No'}</Td>
                       <Td>
                         <RowActions
                           onEdit={() => setPackageDialog({ open: true, record: p })}
