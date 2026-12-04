@@ -20,7 +20,7 @@ const fadeUp = (delay = 0) => ({
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const { t, tCat } = useI18n();
+  const { t, tCat, tCopy } = useI18n();
 
   const { data: project, isLoading } = useQuery({
     queryKey: ['project', id],
@@ -78,9 +78,9 @@ export default function ProjectDetail() {
               </span>
             )}
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">{project.name}</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">{tCopy(project.name)}</h1>
           {project.short_description && (
-            <p className="text-xl text-white/50 font-light leading-relaxed">{project.short_description}</p>
+            <p className="text-xl text-white/50 font-light leading-relaxed">{tCopy(project.short_description)}</p>
           )}
         </motion.div>
 
@@ -88,7 +88,7 @@ export default function ProjectDetail() {
         {project.short_description && (
           <motion.section {...fadeUp(0.1)} className="mb-12 p-7 rounded-2xl glass">
             <h2 className="text-xs uppercase tracking-widest text-white/40 mb-3">{t('detail.overview')}</h2>
-            <p className="text-white/80 leading-relaxed">{project.short_description}</p>
+            <p className="text-white/80 leading-relaxed">{tCopy(project.short_description)}</p>
           </motion.section>
         )}
 
@@ -98,13 +98,13 @@ export default function ProjectDetail() {
             {project.problem && (
               <motion.div {...fadeUp(0.15)} className="p-7 rounded-2xl" style={{ background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.15)' }}>
                 <h2 className="text-xs uppercase tracking-widest text-red-400/70 mb-3">{t('detail.problem')}</h2>
-                <p className="text-white/75 leading-relaxed text-sm">{project.problem}</p>
+                <p className="text-white/75 leading-relaxed text-sm">{tCopy(project.problem)}</p>
               </motion.div>
             )}
             {project.solution && (
               <motion.div {...fadeUp(0.2)} className="p-7 rounded-2xl" style={{ background: 'rgba(0,196,140,0.06)', border: '1px solid rgba(0,196,140,0.15)' }}>
                 <h2 className="text-xs uppercase tracking-widest text-green-brand/70 mb-3">{t('detail.solution')}</h2>
-                <p className="text-white/75 leading-relaxed text-sm">{project.solution}</p>
+                <p className="text-white/75 leading-relaxed text-sm">{tCopy(project.solution)}</p>
               </motion.div>
             )}
           </div>
@@ -121,8 +121,8 @@ export default function ProjectDetail() {
                     {i + 1}
                   </div>
                   <div>
-                    {step.title && <h4 className="font-semibold text-white mb-1">{step.title}</h4>}
-                    {step.description && <p className="text-white/50 text-sm leading-relaxed">{step.description}</p>}
+                    {step.title && <h4 className="font-semibold text-white mb-1">{tCopy(step.title)}</h4>}
+                    {step.description && <p className="text-white/50 text-sm leading-relaxed">{tCopy(step.description)}</p>}
                   </div>
                 </div>
               ))}
@@ -138,7 +138,7 @@ export default function ProjectDetail() {
               {project.value_points.map((point, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 rounded-xl glass">
                   <CheckCircle size={16} className="text-green-brand mt-0.5 flex-shrink-0" />
-                  <span className="text-white/70 text-sm">{point}</span>
+                  <span className="text-white/70 text-sm">{tCopy(point)}</span>
                 </div>
               ))}
             </div>
@@ -152,10 +152,10 @@ export default function ProjectDetail() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {caseStudies.map((cs) => (
                 <div key={cs.id} className="p-5 rounded-xl glass">
-                  <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-gold-brand/15 text-gold-brand">{cs.metric}</span>
-                  <h4 className="font-semibold text-white mt-3 mb-1">{cs.project_name}</h4>
-                  {cs.location && <p className="text-white/40 text-xs flex items-center gap-1 mb-2"><MapPin size={10} /> {cs.location}</p>}
-                  {cs.description && <p className="text-white/50 text-sm leading-relaxed">{cs.description}</p>}
+                  <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-gold-brand/15 text-gold-brand">{tCopy(cs.metric)}</span>
+                  <h4 className="font-semibold text-white mt-3 mb-1">{tCopy(cs.project_name)}</h4>
+                  {cs.location && <p className="text-white/40 text-xs flex items-center gap-1 mb-2"><MapPin size={10} /> {tCopy(cs.location)}</p>}
+                  {cs.description && <p className="text-white/50 text-sm leading-relaxed">{tCopy(cs.description)}</p>}
                 </div>
               ))}
             </div>
