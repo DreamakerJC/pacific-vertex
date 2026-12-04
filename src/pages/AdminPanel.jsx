@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -16,7 +17,12 @@ import {
 
 const categories = ['Tech & AI', 'Industry', 'Asset / RWA'];
 
+function parsePhotoUrls(value) {
+  return value.split('\n').map(line => line.trim()).filter(line => /^https:\/\//i.test(line));
+}
+
 function ProjectForm({ project, onSave, onCancel }) {
+  const [photoUrls, setPhotoUrls] = useState((project?.images ?? []).join('\n'));
   const [form, setForm] = useState({
     name: project?.name || '',
     category: project?.category || '',
@@ -34,6 +40,7 @@ function ProjectForm({ project, onSave, onCancel }) {
     setSaving(true);
     const data = {
       ...form,
+      images: parsePhotoUrls(photoUrls),
       steps: form.steps.filter(s => s.title || s.description),
       value_points: form.value_points.filter(v => v.trim()),
     };
@@ -113,6 +120,10 @@ function ProjectForm({ project, onSave, onCancel }) {
         ))}
       </div>
 
+      <div>
+        <Label className="text-white/60 text-xs">Photo URLs (one HTTPS URL per line)</Label>
+        <Textarea value={photoUrls} onChange={event => setPhotoUrls(event.target.value)} rows={3} className="mt-1.5 bg-white/5 border-white/10 text-white" />
+      </div>
       <div className="flex gap-3 pt-2">
         <Button type="button" variant="ghost" onClick={onCancel} className="flex-1 text-white/50 hover:text-white">Cancel</Button>
         <Button type="submit" disabled={saving} className="flex-1 bg-gold-brand text-navy hover:bg-gold-light gap-2">
@@ -125,6 +136,7 @@ function ProjectForm({ project, onSave, onCancel }) {
 }
 
 function CaseStudyForm({ caseStudy, projects, onSave, onCancel }) {
+  const [photoUrls, setPhotoUrls] = useState((caseStudy?.images ?? []).join('\n'));
   const [form, setForm] = useState({
     project_id: caseStudy?.project_id || '',
     project_name: caseStudy?.project_name || '',
@@ -144,9 +156,9 @@ function CaseStudyForm({ caseStudy, projects, onSave, onCancel }) {
     e.preventDefault();
     setSaving(true);
     if (caseStudy?.id) {
-      await base44.entities.CaseStudy.update(caseStudy.id, form);
+      await base44.entities.CaseStudy.update(caseStudy.id, { ...form, images: parsePhotoUrls(photoUrls) });
     } else {
-      await base44.entities.CaseStudy.create(form);
+      await base44.entities.CaseStudy.create({ ...form, images: parsePhotoUrls(photoUrls) });
     }
     setSaving(false);
     onSave();
@@ -177,6 +189,10 @@ function CaseStudyForm({ caseStudy, projects, onSave, onCancel }) {
       <div>
         <Label className="text-white/60 text-xs">Description</Label>
         <Textarea value={form.description} onChange={e => setForm(p=>({...p,description:e.target.value}))} rows={3} className="mt-1.5 bg-white/5 border-white/10 text-white" />
+      </div>
+      <div>
+        <Label className="text-white/60 text-xs">Photo URLs (one HTTPS URL per line)</Label>
+        <Textarea value={photoUrls} onChange={event => setPhotoUrls(event.target.value)} rows={3} className="mt-1.5 bg-white/5 border-white/10 text-white" />
       </div>
       <div className="flex gap-3 pt-2">
         <Button type="button" variant="ghost" onClick={onCancel} className="flex-1 text-white/50 hover:text-white">Cancel</Button>
@@ -227,7 +243,8 @@ export default function AdminPanel() {
     <div className="min-h-screen bg-navy pt-24 pb-20">
       <div className="max-w-5xl mx-auto px-6">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-1">Admin Panel</h1>
+          <h1 className="text-3xl font-bold text-white mb-1">Website administration</h1>
+          <Link className="text-sm text-gold-brand" to="/admin/tokens">Manage the Token Desk</Link>
           <p className="text-white/40 text-sm">Manage your Pacific Vertex content</p>
         </div>
 
