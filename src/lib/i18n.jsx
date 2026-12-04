@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { translatePublicCopy } from '@/locales/publicCopy';
 import en from '@/locales/en';
 import zhCN from '@/locales/zh-CN';
 import zhTW from '@/locales/zh-TW';
@@ -23,10 +24,14 @@ function lookup(dict, key) {
 
 function detectLang() {
   if (typeof window === 'undefined') return 'en';
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved && DICTS[saved]) return saved;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved && Object.hasOwn(DICTS, saved)) return saved;
+  } catch {
+    // Continue using the browser language when storage is unavailable.
+  }
   const nav = (window.navigator.language || 'en').toLowerCase();
-  if (nav.startsWith('zh')) return nav.includes('tw') || nav.includes('hk') ? 'zh-TW' : 'zh-CN';
+  if (nav.startsWith('zh')) return /-(hant|tw|hk|mo)(-|$)/.test(nav) ? 'zh-TW' : 'zh-CN';
   if (nav.startsWith('ja')) return 'ja';
   return 'en';
 }
@@ -37,8 +42,12 @@ export function I18nProvider({ children }) {
   const [lang, setLang] = useState(detectLang);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, lang);
     document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // The language still applies for this session.
+    }
   }, [lang]);
 
   const value = useMemo(() => {
@@ -56,7 +65,8 @@ export function I18nProvider({ children }) {
       const translated = lookup(dict, `cat.${category}`);
       return typeof translated === 'string' ? translated : category;
     };
-    return { lang, setLang, t, tCat };
+    const tCopy = (source) => translatePublicCopy(source, lang);
+    return { lang, setLang, t, tCat, tCopy };
   }, [lang]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
