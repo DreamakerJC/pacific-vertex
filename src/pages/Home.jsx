@@ -73,7 +73,7 @@ function MagneticCard({ children, className, color }) {
 }
 
 export default function Home() {
-  const { t } = useI18n();
+  const { t, tCopy } = useI18n();
   const heroRef = useRef(null);
   const { scrollY } = useScroll();
 
@@ -228,16 +228,16 @@ export default function Home() {
                   />
                   <div className="flex items-center gap-2 mb-4">
                     <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-gold-brand/15 text-gold-brand">
-                      {cs.metric}
+                      {tCopy(cs.metric)}
                     </span>
                   </div>
-                  <h4 className="font-semibold text-white mb-1">{cs.project_name}</h4>
+                  <h4 className="font-semibold text-white mb-1">{tCopy(cs.project_name)}</h4>
                   {cs.location && (
                     <div className="flex items-center gap-1.5 text-white/40 text-xs mb-3">
-                      <MapPin size={11} /> {cs.location}
+                      <MapPin size={11} /> {tCopy(cs.location)}
                     </div>
                   )}
-                  <p className="text-white/50 text-sm line-clamp-2 leading-relaxed">{cs.description}</p>
+                  <p className="text-white/50 text-sm line-clamp-2 leading-relaxed">{tCopy(cs.description)}</p>
                   <div className="mt-4 flex items-center gap-1.5 text-gold-brand text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     {t('home.viewCase')} <ChevronRight size={12} />
                   </div>
