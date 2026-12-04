@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -8,7 +9,7 @@ import PackageFormDialog from '@/components/admin/PackageFormDialog';
 
 const TABS = [
   { key: 'packages', label: 'Packages' },
-  { key: 'services', label: 'Rate card' },
+  { key: 'services', label: 'Models & retail rates' },
   { key: 'orders', label: 'Legacy orders' },
 ];
 
@@ -95,7 +96,11 @@ export default function AdminTokens() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs uppercase tracking-widest text-white/40 mb-2">Console</p>
-            <h1 className="text-3xl font-bold text-white">Token programme</h1>
+            <h1 className="text-3xl font-bold text-white">Token Desk administration</h1>
+            <div className="mt-3 flex flex-wrap gap-4 text-sm text-gold-brand">
+              <Link to="/admin">Website, photos and inquiries</Link>
+              <a href="https://app.base44.com/apps/69e0c47ea48551e2cadeeba5/editor" target="_blank" rel="noreferrer">Base44 dashboard and supplier data</a>
+            </div>
           </div>
           <button
             onClick={() =>
@@ -110,7 +115,7 @@ export default function AdminTokens() {
           </button>
         </div>
 
-        <div className="flex gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-6">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -124,6 +129,7 @@ export default function AdminTokens() {
           ))}
         </div>
 
+        <p className="mb-4 text-sm text-white/70">Existing rate lines and packages are drafts until their retail figures and terms are reviewed and published.</p>
         <div className="rounded-2xl glass overflow-hidden">
           <div className="overflow-x-auto">
             {tab === 'services' && (
