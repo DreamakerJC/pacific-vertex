@@ -1,6 +1,14 @@
 // Translations of existing public project and case-study copy.
 // Edited or new content falls back to the text entered in Base44.
 const copy = new Map([
+  ["Demo · AI workload planning", {"zh-CN":"演示 · AI 工作负载规划","zh-TW":"示範 · AI 工作負載規劃","ja":"デモ · AI ワークロード計画"}],
+  ["Illustrative project for planning an AI API workload. Sample content and photo for the site editor.", {"zh-CN":"用于展示 AI API 用量规划的示例项目。内容和照片可在网站后台编辑。","zh-TW":"用於展示 AI API 用量規劃的示範專案。內容與相片可在網站後台編輯。","ja":"AI APIの利用計画を示すデモプロジェクトです。内容と写真はサイト管理画面から編集できます。"}],
+  ["A team wants to forecast API spending across different input and output volumes.", {"zh-CN":"团队需要根据不同的输入和输出量预测 API 支出。","zh-TW":"團隊需要根據不同的輸入和輸出量預測 API 支出。","ja":"チームは入力・出力量に応じたAPI費用を予測したいと考えています。"}],
+  ["Compare model options and run a volume-based estimate before requesting a quote.", {"zh-CN":"申请报价前，先对照不同模型选项并按用量估算。","zh-TW":"申請報價前，先比較不同模型並按用量估算。","ja":"見積もり依頼の前にモデルを比較し、利用量に基づいて費用を試算します。"}],
+  ["Estimate usage", {"zh-CN":"估算用量","zh-TW":"估算用量","ja":"利用量の見積もり"}],
+  ["List expected monthly requests and typical input and output lengths.", {"zh-CN":"列出预计月度请求数与常见输入及输出长度。","zh-TW":"列出預計每月請求數及一般輸入與輸出長度。","ja":"月間リクエスト数と標準的な入出力の長さを整理します。"}],
+  ["Compare options", {"zh-CN":"比较选项","zh-TW":"比較選項","ja":"選択肢の比較"}],
+  ["Use the same workload assumptions when comparing package prices.", {"zh-CN":"比较套餐价格时使用相同的用量假设。","zh-TW":"比較方案價格時使用相同的用量假設。","ja":"同じ利用条件でパッケージ価格を比較します。"}],
   ['Page Not Found', { 'zh-CN': '找不到页面', 'zh-TW': '找不到頁面', ja: 'ページが見つかりません' }],
   ['Go Home', { 'zh-CN': '返回首页', 'zh-TW': '返回首頁', ja: 'ホームに戻る' }],
   ['The requested page could not be found.', { 'zh-CN': '找不到您请求的页面。', 'zh-TW': '找不到您要求的頁面。', ja: '指定されたページは見つかりませんでした。' }],
