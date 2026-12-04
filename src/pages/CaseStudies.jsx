@@ -15,7 +15,7 @@ const fadeUp = (delay = 0) => ({
 export default function CaseStudies() {
   const [filterProject, setFilterProject] = useState('All');
   const [filterCategory, setFilterCategory] = useState('All');
-  const { t, tCat } = useI18n();
+  const { t, tCat, tCopy } = useI18n();
 
   const { data: caseStudies = [], isLoading } = useQuery({
     queryKey: ['caseStudies'],
@@ -85,16 +85,16 @@ export default function CaseStudies() {
                 <div className="p-7 rounded-2xl glass glass-hover transition-all duration-300 h-full">
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div>
-                      <h3 className="text-lg font-semibold text-white">{cs.project_name}</h3>
+                      <h3 className="text-lg font-semibold text-white">{tCopy(cs.project_name)}</h3>
                       {cs.location && (
                         <div className="flex items-center gap-1.5 text-white/40 text-xs mt-1">
-                          <MapPin size={11} /> {cs.location}
+                          <MapPin size={11} /> {tCopy(cs.location)}
                         </div>
                       )}
                     </div>
                     {cs.metric && (
                       <span className="flex-shrink-0 px-3 py-1.5 rounded-lg text-sm font-bold bg-gold-brand/15 text-gold-brand border border-gold-brand/20">
-                        {cs.metric}
+                        {tCopy(cs.metric)}
                       </span>
                     )}
                   </div>
@@ -104,7 +104,7 @@ export default function CaseStudies() {
                     </span>
                   )}
                   {cs.description && (
-                    <p className="text-white/55 text-sm leading-relaxed">{cs.description}</p>
+                    <p className="text-white/55 text-sm leading-relaxed">{tCopy(cs.description)}</p>
                   )}
                 </div>
               </motion.div>
