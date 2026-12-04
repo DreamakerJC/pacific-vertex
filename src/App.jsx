@@ -8,6 +8,8 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { I18nProvider } from '@/lib/i18n';
 
 // Layout
+import AdminGate from '@/components/AdminGate';
+import AIInsights from '@/pages/AIInsights';
 import SiteLayout from '@/components/SiteLayout';
 
 // Pages
@@ -51,8 +53,11 @@ const AuthenticatedApp = () => {
         <Route path="/tokens" element={<Tokens />} />
         <Route path="/discounts" element={<Discounts />} />
         <Route path="/authorized-agent" element={<AuthorizedAgent />} />
-        <Route path="/admin" element={<AdminPanel />} />
-        <Route path="/admin/tokens" element={<AdminTokens />} />
+        <Route path="/ai-insights" element={<AIInsights />} />
+        <Route element={<AdminGate />}>
+          <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/admin/tokens" element={<AdminTokens />} />
+        </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
