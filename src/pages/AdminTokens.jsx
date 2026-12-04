@@ -4,12 +4,14 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Pencil, Plus, Trash2, Loader2 } from 'lucide-react';
 import { formatTokens, formatPrice, orderRef } from '@/lib/tokenFormat';
+import SupplierCosts from '@/components/admin/SupplierCosts';
 import ServiceFormDialog from '@/components/admin/ServiceFormDialog';
 import PackageFormDialog from '@/components/admin/PackageFormDialog';
 
 const TABS = [
   { key: 'packages', label: 'Packages' },
   { key: 'services', label: 'Models & retail rates' },
+  { key: 'suppliers', label: 'Supplier costs' },
   { key: 'orders', label: 'Legacy orders' },
 ];
 
@@ -20,6 +22,7 @@ const statusTone = {
 };
 
 export default function AdminTokens() {
+  const [filter, setFilter] = useState('');
   const [tab, setTab] = useState('packages');
   const [serviceDialog, setServiceDialog] = useState({ open: false, record: null });
   const [packageDialog, setPackageDialog] = useState({ open: false, record: null });
@@ -47,6 +50,8 @@ export default function AdminTokens() {
     queryFn: () => base44.entities.TokenOrder.list('-created_date', 200),
     enabled: me?.role === 'admin',
   });
+
+  const matches = record => [record.provider, record.model, record.label].some(value => value?.toLowerCase().includes(filter.trim().toLowerCase()));
 
   const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ['llm-services'] });
@@ -108,7 +113,7 @@ export default function AdminTokens() {
                 ? setServiceDialog({ open: true, record: null })
                 : setPackageDialog({ open: true, record: null })
             }
-            disabled={tab === 'orders'}
+            hidden={tab === 'orders' || tab === 'suppliers'}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-brand text-navy text-sm font-semibold hover:bg-gold-light transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Plus size={15} /> {tab === 'services' ? 'Add rate line' : 'Add package'}
@@ -131,12 +136,14 @@ export default function AdminTokens() {
 
         <p className="mb-4 text-sm text-white/70">Existing rate lines and packages are drafts until their retail figures and terms are reviewed and published.</p>
         <div className="rounded-2xl glass overflow-hidden">
+          {(tab === 'services' || tab === 'packages') && <label className="block p-4 text-sm text-white/75">Find a model or package <input className="ml-2 rounded-lg border border-white/15 bg-navy px-3 py-2 text-white" value={filter} onChange={event => setFilter(event.target.value)} /></label>}
+          {tab === 'suppliers' && <SupplierCosts />}
           <div className="overflow-x-auto">
             {tab === 'services' && (
               <table className="w-full text-sm min-w-[720px]">
                 <Head cols={['Provider', 'Model', 'Internal source', 'Discount', 'Published', '']} />
                 <tbody>
-                  {services.map((s) => (
+                  {services.filter(matches).map((s) => (
                     <tr key={s.id} className="border-b border-white/5 last:border-0">
                       <Td className="font-medium text-white">{s.provider}</Td>
                       <Td className="text-white/60">{s.model}</Td>
@@ -151,7 +158,7 @@ export default function AdminTokens() {
                       </Td>
                     </tr>
                   ))}
-                  {services.length === 0 && <Empty colSpan={6} text="No rate lines yet." />}
+                  {services.filter(matches).length === 0 && <Empty colSpan={6} text="No matching rate lines." />}
                 </tbody>
               </table>
             )}
@@ -160,7 +167,7 @@ export default function AdminTokens() {
               <table className="w-full text-sm min-w-[760px]">
                 <Head cols={['Provider', 'Model', 'Package', 'Tokens', 'Price', 'Published', '']} />
                 <tbody>
-                  {packages.map((p) => (
+                  {packages.filter(matches).map((p) => (
                     <tr key={p.id} className="border-b border-white/5 last:border-0">
                       <Td className="font-medium text-white">{p.provider}</Td>
                       <Td className="text-white/60">{p.model}</Td>
@@ -176,7 +183,7 @@ export default function AdminTokens() {
                       </Td>
                     </tr>
                   ))}
-                  {packages.length === 0 && <Empty colSpan={7} text="No packages yet." />}
+                  {packages.filter(matches).length === 0 && <Empty colSpan={7} text="No matching packages." />}
                 </tbody>
               </table>
             )}
