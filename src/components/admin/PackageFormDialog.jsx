@@ -13,6 +13,7 @@ const empty = {
   token_amount: 1000000,
   price: 0,
   currency: 'USD',
+  retail_verified: false,
   is_active: true,
   sort_order: 0,
 };
@@ -46,6 +47,7 @@ export default function PackageFormDialog({ open, onOpenChange, record, onSaved 
         token_amount: Number(form.token_amount) || 0,
         price: Number(form.price) || 0,
         currency: form.currency || 'USD',
+        retail_verified: form.retail_verified === true,
         is_active: !!form.is_active,
         sort_order: Number(form.sort_order) || 0,
       };
@@ -107,6 +109,7 @@ export default function PackageFormDialog({ open, onOpenChange, record, onSaved 
           </div>
           {error && <p className="text-sm text-red-400">{error}</p>}
         </div>
+        <label className="flex items-center gap-2 text-sm text-white"><input type="checkbox" checked={form.retail_verified === true} onChange={(event) => setForm((value) => ({ ...value, retail_verified: event.target.checked }))} /> Retail price, token quantity and availability reviewed for publication</label>
         <DialogFooter>
           <button onClick={() => onOpenChange(false)} className="px-4 py-2 rounded-lg border border-white/15 text-white/70 text-sm">
             Cancel
